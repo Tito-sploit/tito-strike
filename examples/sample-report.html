@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tito Strike report - http://127.0.0.1:8844</title>
+<style>
+  :root {
+    --blue: #087CFF; --pink: #FF2E9D; --bg: #050711;
+    --panel: #0C1020; --panel-2: #11162B; --line: #1E2743;
+    --text: #E8ECF7; --muted: #8A93A6;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 32px 24px 72px; }
+  header { border-bottom: 1px solid var(--line); padding-bottom: 24px; margin-bottom: 28px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700;
+    letter-spacing: .08em; text-transform: uppercase; font-size: 12px; color: var(--muted); }
+  .brand i { width: 10px; height: 10px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--blue), var(--pink)); display: inline-block; }
+  h1 { font-size: 30px; margin: 14px 0 4px; }
+  h1 span { background: linear-gradient(90deg, var(--blue), var(--pink));
+    -webkit-background-clip: text; background-clip: text; color: transparent; }
+  h2 { font-size: 19px; margin: 40px 0 12px; }
+  h3 { font-size: 16px; margin: 0; }
+  .sub { color: var(--muted); font-size: 14px; }
+  .scoreboard { display: flex; gap: 16px; flex-wrap: wrap; margin: 26px 0 8px; align-items: stretch; }
+  .score { background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
+    padding: 18px 26px; min-width: 190px; }
+  .score .n { font-size: 46px; font-weight: 800; line-height: 1; }
+  .score .g { color: var(--pink); font-weight: 700; font-size: 20px; }
+  .badges { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .badge { background: var(--panel); border: 1px solid var(--line); border-radius: 999px;
+    padding: 8px 14px; font-size: 13px; color: var(--muted); }
+  .badge b { color: var(--text); font-size: 15px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--c);
+    display: inline-block; margin-right: 8px; }
+  .finding { background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
+    padding: 20px 22px; margin: 16px 0; }
+  .finding.clean { border-color: #1B3A2A; }
+  .fhead { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+  .sev { font-size: 11px; font-weight: 800; letter-spacing: .09em; color: var(--c);
+    border: 1px solid var(--c); border-radius: 6px; padding: 3px 8px; }
+  .conf { font-size: 12px; color: var(--muted); margin-left: auto; }
+  .meta { font-size: 13px; color: var(--muted); margin: 6px 0; word-break: break-all; }
+  .pill { background: var(--panel-2); border: 1px solid var(--line); border-radius: 6px;
+    padding: 2px 8px; font-size: 12px; }
+  dl { margin: 14px 0 0; }
+  dt { font-size: 11px; letter-spacing: .05em; text-transform: uppercase;
+    color: var(--muted); margin-top: 14px; }
+  dd { margin: 6px 0 0; }
+  pre { background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px;
+    padding: 12px; overflow-x: auto; font-size: 12.5px; margin: 0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: pre-wrap; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 8px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line);
+    vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase;
+    letter-spacing: .06em; }
+  .muted { color: var(--muted); }
+  .note { background: var(--panel-2); border: 1px solid var(--line); border-left: 3px solid var(--blue);
+    border-radius: 10px; padding: 14px 16px; margin: 16px 0; font-size: 14px; }
+  footer { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 18px;
+    font-size: 12.5px; color: var(--muted); }
+  ul { padding-left: 20px; }
+  li { margin: 4px 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand"><i></i> Titosploit &middot; Tito Strike</div>
+  <h1>Web application assessment: <span>http://127.0.0.1:8844</span></h1>
+  <div class="sub">for Demo Shop (test fixture) &middot;  Generated 17 December 2026, 15:07 EET &middot; Tito Strike 1.0.0</div>
+</header>
+
+<div class="scoreboard">
+  <div class="score">
+    <div class="sub">Security score</div>
+    <div class="n">0<span class="sub">/100</span></div>
+    <div class="g">Grade F</div>
+  </div>
+  <div class="badges"><div class="badge"><span class="dot" style="--c:#FF2E9D"></span><b>3</b> critical</div><div class="badge"><span class="dot" style="--c:#FF6B3D"></span><b>2</b> high</div><div class="badge"><span class="dot" style="--c:#FFC53D"></span><b>2</b> medium</div><div class="badge"><span class="dot" style="--c:#4FA3FF"></span><b>0</b> low</div></div>
+</div>
+
+<div class="note">
+  <strong>What this run covered:</strong> 7 pages crawled,
+  8 parameters tested, 148 HTTP requests in 7s.
+  Every request was a GET or a form POST of benign test strings. Nothing was
+  exploited, no data was read out, and nothing on the target was written,
+  deleted or changed.
+</div>
+
+<h2>Findings at a glance</h2>
+<table><thead><tr><th>#</th><th>Severity</th><th>Finding</th><th>Where</th><th>Confidence</th></tr></thead><tbody><tr><td>1</td><td><span class="sev" style="--c:#FF2E9D">critical</span></td><td><a href="#f1" style="color:inherit">Exposed .env file</a></td><td><code>http://127.0.0.1:8844/.env</code></td><td class="muted">Confirmed</td></tr><tr><td>2</td><td><span class="sev" style="--c:#FF2E9D">critical</span></td><td><a href="#f2" style="color:inherit">SQL injection (boolean-based, confirmed by differential)</a></td><td><code>http://127.0.0.1:8844/item?ref=abc</code></td><td class="muted">Confirmed</td></tr><tr><td>3</td><td><span class="sev" style="--c:#FF2E9D">critical</span></td><td><a href="#f3" style="color:inherit">SQL injection (database error triggered)</a></td><td><code>http://127.0.0.1:8844/product?id=1</code></td><td class="muted">Confirmed</td></tr><tr><td>4</td><td><span class="sev" style="--c:#FF6B3D">high</span></td><td><a href="#f4" style="color:inherit">Reflected cross-site scripting (unescaped reflection)</a></td><td><code>http://127.0.0.1:8844/search</code></td><td class="muted">Confirmed</td></tr><tr><td>5</td><td><span class="sev" style="--c:#FF6B3D">high</span></td><td><a href="#f5" style="color:inherit">Reflected cross-site scripting (unescaped reflection)</a></td><td><code>http://127.0.0.1:8844/search</code></td><td class="muted">Confirmed</td></tr><tr><td>6</td><td><span class="sev" style="--c:#FFC53D">medium</span></td><td><a href="#f6" style="color:inherit">Open redirect</a></td><td><code>http://127.0.0.1:8844/redirect?next=/search</code></td><td class="muted">Confirmed</td></tr><tr><td>7</td><td><span class="sev" style="--c:#FFC53D">medium</span></td><td><a href="#f7" style="color:inherit">Possible server-side request forgery</a></td><td><code>http://127.0.0.1:8844/fetch?url=https://example.com/feed</code></td><td class="muted">Needs review</td></tr></tbody></table>
+
+<h2>Findings (7)</h2>
+
+<section class="finding" id="f1">
+  <div class="fhead">
+    <span class="sev" style="--c:#FF2E9D">CRITICAL</span>
+    <h3>Exposed .env file</h3>
+    <span class="conf">Confirmed</span>
+  </div>
+  <div class="meta"><code>GET http://127.0.0.1:8844/.env</code></div>
+  
+  <dl>
+    <dt>Evidence</dt><dd><pre>GET http://127.0.0.1:8844/.env returned HTTP 200 and matched the file&#x27;s own format:
+APP_ENV=***
+DB_PASSWORD=***
+SECRET_KEY=***</pre></dd>
+    <dt>What it means</dt><dd>Environment file with application secrets (database passwords, API keys) is downloadable. The file was downloaded during the test, read and not kept; values in this report are masked.</dd>
+    <dt>Fix</dt><dd>Remove the file from the web root (or block it in the server configuration), rotate any secret it contains, and add a deployment check so it cannot come back.</dd>
+    <dt>Reproduce</dt><dd><pre>GET http://127.0.0.1:8844/.env</pre></dd>
+    <dt>Response</dt><dd><pre>APP_ENV=***
+DB_PASSWORD=***
+SECRET_KEY=***</pre></dd>
+    <dt>Reference</dt><dd><code>CWE-538</code></dd>
+  </dl>
+</section>
+<section class="finding" id="f2">
+  <div class="fhead">
+    <span class="sev" style="--c:#FF2E9D">CRITICAL</span>
+    <h3>SQL injection (boolean-based, confirmed by differential)</h3>
+    <span class="conf">Confirmed</span>
+  </div>
+  <div class="meta"><code>GET http://127.0.0.1:8844/item?ref=abc</code> <span class="pill">param: ref</span></div>
+  
+  <dl>
+    <dt>Evidence</dt><dd><pre>Payload &quot;&#x27; AND &#x27;1&#x27;=&#x27;1&quot; behaves like the normal page, payload &quot;&#x27; AND &#x27;1&#x27;=&#x27;2&quot; does not: the true condition returned a page 95% similar to the untouched page, the false condition only 24%.</pre></dd>
+    <dt>What it means</dt><dd>Adding a boolean condition to the ref parameter changes the response depending on whether the condition is true. Only a database evaluating that condition explains the difference. The payloads used read nothing and write nothing; the check compares two responses, it does not extract data.</dd>
+    <dt>Fix</dt><dd>Use parameterised queries for every query. If an ORM is in use, check for raw fragments built with string formatting.</dd>
+    <dt>Reproduce</dt><dd><pre>GET http://127.0.0.1:8844/item?ref=abc%27+AND+%271%27%3D%271
+--- versus ---
+GET http://127.0.0.1:8844/item?ref=abc%27+AND+%271%27%3D%272</pre></dd>
+    <dt>Response</dt><dd><pre>true condition: HTTP 200, 346 bytes
+false condition: HTTP 200, 47 bytes</pre></dd>
+    <dt>Reference</dt><dd><code>CWE-89</code></dd>
+  </dl>
+</section>
+<section class="finding" id="f3">
+  <div class="fhead">
+    <span class="sev" style="--c:#FF2E9D">CRITICAL</span>
+    <h3>SQL injection (database error triggered)</h3>
+    <span class="conf">Confirmed</span>
+  </div>
+  <div class="meta"><code>GET http://127.0.0.1:8844/product?id=1</code> <span class="pill">param: id</span></div>
+  
+  <dl>
+    <dt>Evidence</dt><dd><pre>Payload &quot;&#x27;&quot; produced a database error: MySQL/MariaDB syntax error
+&lt;html&gt;&lt;body&gt;&lt;h1&gt;Database error&lt;/h1&gt;&lt;p&gt;You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near &#x27;&amp;#x27;&#x27;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</pre></dd>
+    <dt>What it means</dt><dd>A single quote in the id parameter was passed into a database query, which returned the database&#x27;s own error message. That means the value reaches the query text rather than a bound parameter. No data was read or changed during this test: the payload only broke the syntax.</dd>
+    <dt>Fix</dt><dd>Use parameterised queries (prepared statements) for every query, never string concatenation. Then suppress database error text in responses and log it server-side instead.</dd>
+    <dt>Reproduce</dt><dd><pre>GET http://127.0.0.1:8844/product?id=%27</pre></dd>
+    <dt>Response</dt><dd><pre>&lt;html&gt;&lt;body&gt;&lt;h1&gt;Database error&lt;/h1&gt;&lt;p&gt;You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near &#x27;&amp;#x27;&#x27;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</pre></dd>
+    <dt>Reference</dt><dd><code>CWE-89</code></dd>
+  </dl>
+</section>
+<section class="finding" id="f4">
+  <div class="fhead">
+    <span class="sev" style="--c:#FF6B3D">HIGH</span>
+    <h3>Reflected cross-site scripting (unescaped reflection)</h3>
+    <span class="conf">Confirmed</span>
+  </div>
+  <div class="meta"><code>GET http://127.0.0.1:8844/search</code> <span class="pill">param: q</span></div>
+  <div class="meta">reflection context: <code>text</code></div>
+  <dl>
+    <dt>Evidence</dt><dd><pre>Payload &#x27;&lt;tsxb7d724x&gt;&#x27; came back verbatim in text context:
+&lt;html&gt;&lt;body&gt;&lt;h1&gt;Results for &lt;tsxb7d724x&gt;&lt;/h1&gt;&lt;p&gt;3 items matched your search.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</pre></dd>
+    <dt>What it means</dt><dd>The q parameter is written into the page without encoding, in text context. The payload used here only adds an unknown element name, so nothing executed during the test; the response was not rendered in a browser. What is proven is that an attacker&#x27;s markup survives into the page, which is the precondition for script execution. Confirm impact in a browser with the client&#x27;s own content security policy in place before writing it up as script execution.</dd>
+    <dt>Fix</dt><dd>Encode output for the context it lands in (HTML entity encoding for text, attribute encoding for attributes) and treat all input as text. Add a content security policy as a second layer.</dd>
+    <dt>Reproduce</dt><dd><pre>GET http://127.0.0.1:8844/search</pre></dd>
+    <dt>Response</dt><dd><pre>&lt;html&gt;&lt;body&gt;&lt;h1&gt;Results for &lt;tsxb7d724x&gt;&lt;/h1&gt;&lt;p&gt;3 items matched your search.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</pre></dd>
+    <dt>Reference</dt><dd><code>CWE-79</code></dd>
+  </dl>
+</section>
+<section class="finding" id="f5">
+  <div class="fhead">
+    <span class="sev" style="--c:#FF6B3D">HIGH</span>
+    <h3>Reflected cross-site scripting (unescaped reflection)</h3>
+    <span class="conf">Confirmed</span>
+  </div>
+  <div class="meta"><code>POST http://127.0.0.1:8844/search</code> <span class="pill">param: q</span></div>
+  <div class="meta">reflection context: <code>text</code></div>
+  <dl>
+    <dt>Evidence</dt><dd><pre>Payload &#x27;&lt;tsxb7d724x&gt;&#x27; came back verbatim in text context:
+&lt;html&gt;&lt;body&gt;&lt;h1&gt;Results for &lt;tsxb7d724x&gt;&lt;/h1&gt;&lt;p&gt;3 items matched your search.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</pre></dd>
+    <dt>What it means</dt><dd>The q parameter is written into the page without encoding, in text context. The payload used here only adds an unknown element name, so nothing executed during the test; the response was not rendered in a browser. What is proven is that an attacker&#x27;s markup survives into the page, which is the precondition for script execution. Confirm impact in a browser with the client&#x27;s own content security policy in place before writing it up as script execution.</dd>
+    <dt>Fix</dt><dd>Encode output for the context it lands in (HTML entity encoding for text, attribute encoding for attributes) and treat all input as text. Add a content security policy as a second layer.</dd>
+    <dt>Reproduce</dt><dd><pre>POST http://127.0.0.1:8844/search
+q=%3Ctsxb7d724x%3E</pre></dd>
+    <dt>Response</dt><dd><pre>&lt;html&gt;&lt;body&gt;&lt;h1&gt;Results for &lt;tsxb7d724x&gt;&lt;/h1&gt;&lt;p&gt;3 items matched your search.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</pre></dd>
+    <dt>Reference</dt><dd><code>CWE-79</code></dd>
+  </dl>
+</section>
+<section class="finding" id="f6">
+  <div class="fhead">
+    <span class="sev" style="--c:#FFC53D">MEDIUM</span>
+    <h3>Open redirect</h3>
+    <span class="conf">Confirmed</span>
+  </div>
+  <div class="meta"><code>GET http://127.0.0.1:8844/redirect?next=/search</code> <span class="pill">param: next</span></div>
+  
+  <dl>
+    <dt>Evidence</dt><dd><pre>Payload &#x27;https://tito-strike-canary.example/tsx-redirect&#x27; produced HTTP 302 with Location: https://tito-strike-canary.example/tsx-redirect</pre></dd>
+    <dt>What it means</dt><dd>The application sends the visitor to whatever address the next parameter contains, without checking it. Attackers use this to make phishing links that start on the client&#x27;s real domain. The canary host used here is in the reserved .example domain, so no third party received a request.</dd>
+    <dt>Fix</dt><dd>Redirect only to a server-side allowlist of known paths or hosts. Never take a destination host from the request.</dd>
+    <dt>Reproduce</dt><dd><pre>GET http://127.0.0.1:8844/redirect?next=https%3A%2F%2Ftito-strike-canary.example%2Ftsx-redirect</pre></dd>
+    <dt>Response</dt><dd><pre>HTTP 302
+Location: https://tito-strike-canary.example/tsx-redirect</pre></dd>
+    <dt>Reference</dt><dd><code>CWE-601</code></dd>
+  </dl>
+</section>
+<section class="finding" id="f7">
+  <div class="fhead">
+    <span class="sev" style="--c:#FFC53D">MEDIUM</span>
+    <h3>Possible server-side request forgery</h3>
+    <span class="conf">Needs review</span>
+  </div>
+  <div class="meta"><code>GET http://127.0.0.1:8844/fetch?url=https://example.com/feed</code> <span class="pill">param: url</span></div>
+  
+  <dl>
+    <dt>Evidence</dt><dd><pre>Payload &#x27;http://tito-strike-canary.example/tsxee878a&#x27; produced: DNS resolution failed inside the application
+&lt;html&gt;&lt;body&gt;&lt;h1&gt;Import failed&lt;/h1&gt;&lt;p&gt;getaddrinfo failed for http://tito-strike-canary.example/tsxee878a: Name or service not known&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</pre></dd>
+    <dt>What it means</dt><dd>The url parameter looks like a URL, and pointing it at a host that does not exist made the server report an outbound connection failure. That is a strong sign the server fetches the address itself, but it is not proof: confirm with an out-of-band listener using --callback-url and --oob-log before reporting it as confirmed.</dd>
+    <dt>Fix</dt><dd>Allowlist destinations, block private and link-local ranges, and do not pass user-supplied URLs to an HTTP client unvalidated.</dd>
+    <dt>Reproduce</dt><dd><pre>GET http://127.0.0.1:8844/fetch?url=http%3A%2F%2Ftito-strike-canary.example%2Ftsxee878a</pre></dd>
+    <dt>Response</dt><dd><pre>&lt;html&gt;&lt;body&gt;&lt;h1&gt;Import failed&lt;/h1&gt;&lt;p&gt;getaddrinfo failed for http://tito-strike-canary.example/tsxee878a: Name or service not known&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</pre></dd>
+    <dt>Reference</dt><dd><code>CWE-918</code></dd>
+  </dl>
+</section>
+
+<h2>How to read a finding</h2>
+<ul>
+  <li><strong>Confirmed</strong> - the evidence in this report proves it.</li>
+  <li><strong>Likely</strong> - the evidence is strong but a browser or a human check should finish it.</li>
+  <li><strong>Needs review</strong> - a signal was found, not a proof.</li>
+</ul>
+
+<h2>Pages crawled</h2>
+<table><thead><tr><th>URL</th><th>Status</th><th>Params</th><th>Title</th></tr></thead>
+<tbody><tr><td><code>http://127.0.0.1:8844/</code></td><td>200</td><td>0</td><td>Vulnerable demo shop</td></tr><tr><td><code>http://127.0.0.1:8844/search?q=shoes</code></td><td>200</td><td>1</td><td>-</td></tr><tr><td><code>http://127.0.0.1:8844/safe?q=shoes</code></td><td>200</td><td>1</td><td>-</td></tr><tr><td><code>http://127.0.0.1:8844/product?id=1</code></td><td>200</td><td>1</td><td>Product 1</td></tr><tr><td><code>http://127.0.0.1:8844/item?ref=abc</code></td><td>200</td><td>1</td><td>Item</td></tr><tr><td><code>http://127.0.0.1:8844/redirect?next=/search</code></td><td>302</td><td>1</td><td>-</td></tr><tr><td><code>http://127.0.0.1:8844/fetch?url=https://example.com/feed</code></td><td>200</td><td>1</td><td>-</td></tr></tbody></table>
+
+<h2>Parameters tested</h2>
+<table><thead><tr><th>Method</th><th>URL</th><th>Parameter</th></tr></thead>
+<tbody><tr><td>GET</td><td><code>http://127.0.0.1:8844/search</code></td><td><code>q</code></td></tr><tr><td>POST</td><td><code>http://127.0.0.1:8844/search</code></td><td><code>q</code></td></tr><tr><td>GET</td><td><code>http://127.0.0.1:8844/search?q=shoes</code></td><td><code>q</code></td></tr><tr><td>GET</td><td><code>http://127.0.0.1:8844/safe?q=shoes</code></td><td><code>q</code></td></tr><tr><td>GET</td><td><code>http://127.0.0.1:8844/product?id=1</code></td><td><code>id</code></td></tr><tr><td>GET</td><td><code>http://127.0.0.1:8844/item?ref=abc</code></td><td><code>ref</code></td></tr><tr><td>GET</td><td><code>http://127.0.0.1:8844/redirect?next=/search</code></td><td><code>next</code></td></tr><tr><td>GET</td><td><code>http://127.0.0.1:8844/fetch?url=https://example.com/feed</code></td><td><code>url</code></td></tr></tbody></table>
+
+<h2>Skipped, and why</h2>
+<table><thead><tr><th>URL</th><th>Reason</th></tr></thead>
+<tbody><tr><td><code>http://127.0.0.1:8844/logout</code></td><td>looks state-changing</td></tr></tbody></table>
+
+<h2>Limits of this assessment</h2>
+<ul><li>Only the target&#x27;s own host and port were touched. Subdomains, APIs on other hosts and anything outside the crawled path were left alone.</li><li>Every request was a GET or a form POST carrying benign test strings. The tool has no code path that writes, deletes or changes data, and it never sends UNION, stacked queries, file reads, shell commands or long sleeps.</li><li>Detection is differential: a finding rests on a response that changed in a way only the vulnerable behaviour explains. Where that is not possible the finding says so and is marked Likely or Needs review.</li><li>No data was extracted. A confirmed SQL injection shows that the query can be influenced, not how much data sits behind it.</li><li>Cross-site scripting is tested by reflection only. Stored and DOM-based XSS, and script execution inside a browser, are out of scope for this run.</li><li>SSRF is confirmed only when an out-of-band callback is received. Without one, a failed outbound connection from the server is reported as Needs review.</li><li>Time-based SQL injection is best effort: it is skipped on slow pages and on targets that answer in over two seconds.</li><li>The crawler is bounded by page, depth and request limits, honours robots.txt unless told not to, and skips anything that looks state-changing.</li><li>An authenticated area is only covered if session headers or cookies were supplied for this run.</li><li>This is automated detection, not a penetration test. Anything marked Likely or Needs review should be confirmed by hand before it goes in a client report.</li></ul>
+
+<footer>
+  <p><strong>Authorisation.</strong> This assessment of http://127.0.0.1:8844 was run on 17 December 2026, 15:07 EET by Tito Strike, on the instruction of the operator, who confirmed with --authorized that the target is owned by the client or covered by written permission to test it.</p>
+  <p>Tito Strike performs read-only detection. It sends benign test strings and
+  compares responses; it does not extract data, run commands, or write, delete or
+  change anything on the target. Findings marked "likely" or "needs review" need
+  manual confirmation before they go into a client deliverable.</p>
+</footer>
+</div>
+</body>
+</html>

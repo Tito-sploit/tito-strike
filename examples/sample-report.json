@@ -1,0 +1,300 @@
+{
+  "tool": "Tito Strike",
+  "version": "1.0.0",
+  "target": "http://127.0.0.1:8844",
+  "client": "Demo Shop (test fixture)",
+  "generated_at": "17 December 2026, 15:07 EET",
+  "authorization": "This assessment of http://127.0.0.1:8844 was run on 17 December 2026, 15:07 EET by Tito Strike, on the instruction of the operator, who confirmed with --authorized that the target is owned by the client or covered by written permission to test it.",
+  "summary": {
+    "score": 0,
+    "grade": "F",
+    "counts": {
+      "critical": 3,
+      "high": 2,
+      "medium": 2,
+      "low": 0,
+      "info": 0
+    },
+    "findings": [
+      {
+        "category": "exposed-file",
+        "title": "Exposed .env file",
+        "severity": "critical",
+        "confidence": "confirmed",
+        "confidence_label": "Confirmed",
+        "url": "http://127.0.0.1:8844/.env",
+        "method": "GET",
+        "parameter": "",
+        "evidence": "GET http://127.0.0.1:8844/.env returned HTTP 200 and matched the file's own format:\nAPP_ENV=***\nDB_PASSWORD=***\nSECRET_KEY=***",
+        "detail": "Environment file with application secrets (database passwords, API keys) is downloadable. The file was downloaded during the test, read and not kept; values in this report are masked.",
+        "recommendation": "Remove the file from the web root (or block it in the server configuration), rotate any secret it contains, and add a deployment check so it cannot come back.",
+        "request": "GET http://127.0.0.1:8844/.env",
+        "response": "APP_ENV=***\nDB_PASSWORD=***\nSECRET_KEY=***",
+        "cwe": "CWE-538",
+        "extra": {
+          "path": "/.env"
+        }
+      },
+      {
+        "category": "sql-injection",
+        "title": "SQL injection (boolean-based, confirmed by differential)",
+        "severity": "critical",
+        "confidence": "confirmed",
+        "confidence_label": "Confirmed",
+        "url": "http://127.0.0.1:8844/item?ref=abc",
+        "method": "GET",
+        "parameter": "ref",
+        "evidence": "Payload \"' AND '1'='1\" behaves like the normal page, payload \"' AND '1'='2\" does not: the true condition returned a page 95% similar to the untouched page, the false condition only 24%.",
+        "detail": "Adding a boolean condition to the ref parameter changes the response depending on whether the condition is true. Only a database evaluating that condition explains the difference. The payloads used read nothing and write nothing; the check compares two responses, it does not extract data.",
+        "recommendation": "Use parameterised queries for every query. If an ORM is in use, check for raw fragments built with string formatting.",
+        "request": "GET http://127.0.0.1:8844/item?ref=abc%27+AND+%271%27%3D%271\n--- versus ---\nGET http://127.0.0.1:8844/item?ref=abc%27+AND+%271%27%3D%272",
+        "response": "true condition: HTTP 200, 346 bytes\nfalse condition: HTTP 200, 47 bytes",
+        "cwe": "CWE-89",
+        "extra": {}
+      },
+      {
+        "category": "sql-injection",
+        "title": "SQL injection (database error triggered)",
+        "severity": "critical",
+        "confidence": "confirmed",
+        "confidence_label": "Confirmed",
+        "url": "http://127.0.0.1:8844/product?id=1",
+        "method": "GET",
+        "parameter": "id",
+        "evidence": "Payload \"'\" produced a database error: MySQL/MariaDB syntax error\n<html><body><h1>Database error</h1><p>You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '&#x27;'</p></body></html>",
+        "detail": "A single quote in the id parameter was passed into a database query, which returned the database's own error message. That means the value reaches the query text rather than a bound parameter. No data was read or changed during this test: the payload only broke the syntax.",
+        "recommendation": "Use parameterised queries (prepared statements) for every query, never string concatenation. Then suppress database error text in responses and log it server-side instead.",
+        "request": "GET http://127.0.0.1:8844/product?id=%27",
+        "response": "<html><body><h1>Database error</h1><p>You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '&#x27;'</p></body></html>",
+        "cwe": "CWE-89",
+        "extra": {}
+      },
+      {
+        "category": "xss",
+        "title": "Reflected cross-site scripting (unescaped reflection)",
+        "severity": "high",
+        "confidence": "confirmed",
+        "confidence_label": "Confirmed",
+        "url": "http://127.0.0.1:8844/search",
+        "method": "GET",
+        "parameter": "q",
+        "evidence": "Payload '<tsxb7d724x>' came back verbatim in text context:\n<html><body><h1>Results for <tsxb7d724x></h1><p>3 items matched your search.</p></body></html>",
+        "detail": "The q parameter is written into the page without encoding, in text context. The payload used here only adds an unknown element name, so nothing executed during the test; the response was not rendered in a browser. What is proven is that an attacker's markup survives into the page, which is the precondition for script execution. Confirm impact in a browser with the client's own content security policy in place before writing it up as script execution.",
+        "recommendation": "Encode output for the context it lands in (HTML entity encoding for text, attribute encoding for attributes) and treat all input as text. Add a content security policy as a second layer.",
+        "request": "GET http://127.0.0.1:8844/search",
+        "response": "<html><body><h1>Results for <tsxb7d724x></h1><p>3 items matched your search.</p></body></html>",
+        "cwe": "CWE-79",
+        "extra": {
+          "context": "text"
+        }
+      },
+      {
+        "category": "xss",
+        "title": "Reflected cross-site scripting (unescaped reflection)",
+        "severity": "high",
+        "confidence": "confirmed",
+        "confidence_label": "Confirmed",
+        "url": "http://127.0.0.1:8844/search",
+        "method": "POST",
+        "parameter": "q",
+        "evidence": "Payload '<tsxb7d724x>' came back verbatim in text context:\n<html><body><h1>Results for <tsxb7d724x></h1><p>3 items matched your search.</p></body></html>",
+        "detail": "The q parameter is written into the page without encoding, in text context. The payload used here only adds an unknown element name, so nothing executed during the test; the response was not rendered in a browser. What is proven is that an attacker's markup survives into the page, which is the precondition for script execution. Confirm impact in a browser with the client's own content security policy in place before writing it up as script execution.",
+        "recommendation": "Encode output for the context it lands in (HTML entity encoding for text, attribute encoding for attributes) and treat all input as text. Add a content security policy as a second layer.",
+        "request": "POST http://127.0.0.1:8844/search\nq=%3Ctsxb7d724x%3E",
+        "response": "<html><body><h1>Results for <tsxb7d724x></h1><p>3 items matched your search.</p></body></html>",
+        "cwe": "CWE-79",
+        "extra": {
+          "context": "text"
+        }
+      },
+      {
+        "category": "open-redirect",
+        "title": "Open redirect",
+        "severity": "medium",
+        "confidence": "confirmed",
+        "confidence_label": "Confirmed",
+        "url": "http://127.0.0.1:8844/redirect?next=/search",
+        "method": "GET",
+        "parameter": "next",
+        "evidence": "Payload 'https://tito-strike-canary.example/tsx-redirect' produced HTTP 302 with Location: https://tito-strike-canary.example/tsx-redirect",
+        "detail": "The application sends the visitor to whatever address the next parameter contains, without checking it. Attackers use this to make phishing links that start on the client's real domain. The canary host used here is in the reserved .example domain, so no third party received a request.",
+        "recommendation": "Redirect only to a server-side allowlist of known paths or hosts. Never take a destination host from the request.",
+        "request": "GET http://127.0.0.1:8844/redirect?next=https%3A%2F%2Ftito-strike-canary.example%2Ftsx-redirect",
+        "response": "HTTP 302\nLocation: https://tito-strike-canary.example/tsx-redirect",
+        "cwe": "CWE-601",
+        "extra": {}
+      },
+      {
+        "category": "ssrf",
+        "title": "Possible server-side request forgery",
+        "severity": "medium",
+        "confidence": "review",
+        "confidence_label": "Needs review",
+        "url": "http://127.0.0.1:8844/fetch?url=https://example.com/feed",
+        "method": "GET",
+        "parameter": "url",
+        "evidence": "Payload 'http://tito-strike-canary.example/tsxee878a' produced: DNS resolution failed inside the application\n<html><body><h1>Import failed</h1><p>getaddrinfo failed for http://tito-strike-canary.example/tsxee878a: Name or service not known</p></body></html>",
+        "detail": "The url parameter looks like a URL, and pointing it at a host that does not exist made the server report an outbound connection failure. That is a strong sign the server fetches the address itself, but it is not proof: confirm with an out-of-band listener using --callback-url and --oob-log before reporting it as confirmed.",
+        "recommendation": "Allowlist destinations, block private and link-local ranges, and do not pass user-supplied URLs to an HTTP client unvalidated.",
+        "request": "GET http://127.0.0.1:8844/fetch?url=http%3A%2F%2Ftito-strike-canary.example%2Ftsxee878a",
+        "response": "<html><body><h1>Import failed</h1><p>getaddrinfo failed for http://tito-strike-canary.example/tsxee878a: Name or service not known</p></body></html>",
+        "cwe": "CWE-918",
+        "extra": {}
+      }
+    ]
+  },
+  "scope": {
+    "pages": 7,
+    "points": 8,
+    "points_found": 8,
+    "requests": 148,
+    "duration": "7s",
+    "post_forms_skipped": 0,
+    "robots": false,
+    "authenticated": false
+  },
+  "pages": [
+    {
+      "url": "http://127.0.0.1:8844/",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "length": 754,
+      "title": "Vulnerable demo shop",
+      "params": [],
+      "forms": 2,
+      "depth": 0
+    },
+    {
+      "url": "http://127.0.0.1:8844/search?q=shoes",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "length": 87,
+      "title": "",
+      "params": [
+        "q"
+      ],
+      "forms": 0,
+      "depth": 1
+    },
+    {
+      "url": "http://127.0.0.1:8844/safe?q=shoes",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "length": 87,
+      "title": "",
+      "params": [
+        "q"
+      ],
+      "forms": 0,
+      "depth": 1
+    },
+    {
+      "url": "http://127.0.0.1:8844/product?id=1",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "length": 354,
+      "title": "Product 1",
+      "params": [
+        "id"
+      ],
+      "forms": 0,
+      "depth": 1
+    },
+    {
+      "url": "http://127.0.0.1:8844/item?ref=abc",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "length": 314,
+      "title": "Item",
+      "params": [
+        "ref"
+      ],
+      "forms": 0,
+      "depth": 1
+    },
+    {
+      "url": "http://127.0.0.1:8844/redirect?next=/search",
+      "status": 302,
+      "content_type": "text/html; charset=utf-8",
+      "length": 0,
+      "title": "",
+      "params": [
+        "next"
+      ],
+      "forms": 0,
+      "depth": 1
+    },
+    {
+      "url": "http://127.0.0.1:8844/fetch?url=https://example.com/feed",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "length": 43,
+      "title": "",
+      "params": [
+        "url"
+      ],
+      "forms": 0,
+      "depth": 1
+    }
+  ],
+  "points_tested": [
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:8844/search",
+      "parameter": "q"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:8844/search",
+      "parameter": "q"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:8844/search?q=shoes",
+      "parameter": "q"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:8844/safe?q=shoes",
+      "parameter": "q"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:8844/product?id=1",
+      "parameter": "id"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:8844/item?ref=abc",
+      "parameter": "ref"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:8844/redirect?next=/search",
+      "parameter": "next"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:8844/fetch?url=https://example.com/feed",
+      "parameter": "url"
+    }
+  ],
+  "skipped": [
+    [
+      "http://127.0.0.1:8844/logout",
+      "looks state-changing"
+    ]
+  ],
+  "limits": [
+    "Only the target's own host and port were touched. Subdomains, APIs on other hosts and anything outside the crawled path were left alone.",
+    "Every request was a GET or a form POST carrying benign test strings. The tool has no code path that writes, deletes or changes data, and it never sends UNION, stacked queries, file reads, shell commands or long sleeps.",
+    "Detection is differential: a finding rests on a response that changed in a way only the vulnerable behaviour explains. Where that is not possible the finding says so and is marked Likely or Needs review.",
+    "No data was extracted. A confirmed SQL injection shows that the query can be influenced, not how much data sits behind it.",
+    "Cross-site scripting is tested by reflection only. Stored and DOM-based XSS, and script execution inside a browser, are out of scope for this run.",
+    "SSRF is confirmed only when an out-of-band callback is received. Without one, a failed outbound connection from the server is reported as Needs review.",
+    "Time-based SQL injection is best effort: it is skipped on slow pages and on targets that answer in over two seconds.",
+    "The crawler is bounded by page, depth and request limits, honours robots.txt unless told not to, and skips anything that looks state-changing.",
+    "An authenticated area is only covered if session headers or cookies were supplied for this run.",
+    "This is automated detection, not a penetration test. Anything marked Likely or Needs review should be confirmed by hand before it goes in a client report."
+  ]
+}
